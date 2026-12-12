@@ -46,12 +46,12 @@ function ReviewCard({
   return (
     <article
       aria-hidden={isClone || undefined}
-      className="w-[82vw] sm:w-[390px] lg:w-[410px] shrink-0 rounded-2xl bg-[#101B2D] text-white border border-[#101B2D] p-6 sm:p-7 shadow-lg flex flex-col justify-between select-none"
+      className="w-[82vw] sm:w-[390px] lg:w-[410px] shrink-0 rounded-2xl bg-[#21172F] text-[#FFFCFF] border border-[#D6B878]/30 p-6 sm:p-7 shadow-lg flex flex-col justify-between select-none"
     >
       <div>
         <div className="flex items-center justify-between gap-3 mb-4">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 rounded-lg bg-[#FFFCFF] flex items-center justify-center shrink-0">
               <GoogleLogoIcon />
             </div>
             <div
@@ -61,28 +61,28 @@ function ReviewCard({
               {Array.from({ length: review.rating }).map((_, starIdx) => (
                 <Star
                   key={starIdx}
-                  className="w-4 h-4 text-[#E5BC69] fill-[#E5BC69]"
+                  className="w-4 h-4 text-[#D6B878] fill-[#D6B878]"
                   aria-hidden="true"
                 />
               ))}
             </div>
           </div>
 
-          <span className="text-xs text-slate-400 whitespace-nowrap">
+          <span className="text-xs text-[#B9A1D1] whitespace-nowrap">
             {review.dateLabel}
           </span>
         </div>
 
-        <blockquote className="text-sm sm:text-[15px] text-slate-100 leading-relaxed">
+        <blockquote className="text-sm sm:text-[15px] text-[#F1EAF7]/95 leading-relaxed">
           &ldquo;{review.reviewText}&rdquo;
         </blockquote>
       </div>
 
-      <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between gap-2">
-        <p className="font-display text-sm sm:text-base font-bold text-white truncate">
+      <div className="mt-5 pt-4 border-t border-[#B9A1D1]/20 flex items-center justify-between gap-2">
+        <p className="font-display text-sm sm:text-base font-bold text-[#FFFCFF] truncate">
           {review.reviewerName}
         </p>
-        <span className="text-[11px] font-medium text-[#E5BC69] shrink-0">
+        <span className="text-[11px] font-medium text-[#D6B878] shrink-0">
           Google Review
         </span>
       </div>
@@ -209,7 +209,7 @@ export function ReviewsSection() {
   return (
     <section
       id="reviews"
-      className="py-20 sm:py-28 bg-white text-[#101B2D] border-b border-slate-200 overflow-hidden"
+      className="py-20 sm:py-28 bg-[#F1EAF7] text-[#21172F] border-b border-[#B9A1D1]/35 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -222,11 +222,11 @@ export function ReviewsSection() {
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2.5 mb-2">
               <GoogleLogoIcon />
-              <p className="text-sm font-semibold text-[#8A6118]">
+              <p className="text-sm font-semibold text-[#49345F]">
                 Customer Google Reviews
               </p>
             </div>
-            <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#101B2D] text-balance leading-[1.08]">
+            <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#21172F] text-balance leading-[1.08]">
               Happy Travellers. Memorable Journeys.
             </h2>
           </div>
@@ -235,7 +235,7 @@ export function ReviewsSection() {
             href={BUSINESS_CONFIG.contact.googleReviewsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm sm:text-base font-semibold text-[#101B2D] bg-[#E5BC69] hover:bg-[#101B2D] hover:text-white rounded-lg transition-colors duration-150 whitespace-nowrap self-start lg:self-auto"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm sm:text-base font-semibold text-[#21172F] bg-[#D6B878] hover:bg-[#21172F] hover:text-[#FFFCFF] rounded-lg transition-colors duration-150 whitespace-nowrap self-start lg:self-auto shadow-sm"
           >
             <span>Read More Google Reviews</span>
             <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -261,11 +261,11 @@ export function ReviewsSection() {
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none hidden sm:block absolute inset-y-0 left-0 w-16 lg:w-28 bg-gradient-to-r from-white to-transparent z-10"
+          className="pointer-events-none hidden sm:block absolute inset-y-0 left-0 w-16 lg:w-28 bg-gradient-to-r from-[#F1EAF7] to-transparent z-10"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none hidden sm:block absolute inset-y-0 right-0 w-16 lg:w-28 bg-gradient-to-l from-white to-transparent z-10"
+          className="pointer-events-none hidden sm:block absolute inset-y-0 right-0 w-16 lg:w-28 bg-gradient-to-l from-[#F1EAF7] to-transparent z-10"
         />
 
         <div className="overflow-hidden px-4 sm:px-8 py-2">
@@ -304,8 +304,8 @@ export function ReviewsSection() {
               onClick={() => jumpToIndex(idx)}
               className={`h-2 rounded-full transition-all duration-200 cursor-pointer ${
                 idx === activeIndex
-                  ? 'w-7 bg-[#101B2D]'
-                  : 'w-2 bg-slate-300 hover:bg-slate-400'
+                  ? 'w-7 bg-[#21172F]'
+                  : 'w-2 bg-[#B9A1D1] hover:bg-[#49345F]'
               }`}
             />
           ))}
@@ -317,7 +317,7 @@ export function ReviewsSection() {
               type="button"
               onClick={toggleManualPause}
               aria-label={isPausedUI ? 'Resume review scroll' : 'Pause review scroll'}
-              className="w-10 h-10 rounded-lg bg-[#F7F2E8] hover:bg-[#E5BC69] text-[#101B2D] flex items-center justify-center transition-colors cursor-pointer"
+              className="w-10 h-10 rounded-lg bg-[#FFFCFF] border border-[#B9A1D1]/50 hover:bg-[#D6B878] text-[#21172F] flex items-center justify-center transition-colors cursor-pointer"
             >
               {isPausedUI ? (
                 <Play className="w-4 h-4" />
@@ -330,7 +330,7 @@ export function ReviewsSection() {
             type="button"
             onClick={() => stepByCards(-1)}
             aria-label="Previous review"
-            className="w-10 h-10 rounded-lg bg-[#F7F2E8] hover:bg-[#101B2D] hover:text-white text-[#101B2D] flex items-center justify-center transition-colors cursor-pointer"
+            className="w-10 h-10 rounded-lg bg-[#FFFCFF] border border-[#B9A1D1]/50 hover:bg-[#21172F] hover:text-[#FFFCFF] text-[#21172F] flex items-center justify-center transition-colors cursor-pointer"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -338,7 +338,7 @@ export function ReviewsSection() {
             type="button"
             onClick={() => stepByCards(1)}
             aria-label="Next review"
-            className="w-10 h-10 rounded-lg bg-[#F7F2E8] hover:bg-[#101B2D] hover:text-white text-[#101B2D] flex items-center justify-center transition-colors cursor-pointer"
+            className="w-10 h-10 rounded-lg bg-[#FFFCFF] border border-[#B9A1D1]/50 hover:bg-[#21172F] hover:text-[#FFFCFF] text-[#21172F] flex items-center justify-center transition-colors cursor-pointer"
           >
             <ChevronRight className="w-5 h-5" />
           </button>

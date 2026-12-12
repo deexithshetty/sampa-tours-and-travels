@@ -37,9 +37,15 @@ export function GallerySection() {
   return (
     <section
       id="gallery"
-      className="py-20 sm:py-28 bg-[#101B2D] text-white border-b border-white/10"
+      className="relative py-20 sm:py-28 bg-[#FFFCFF] text-[#21172F] border-b border-[#B9A1D1]/30 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Balanced Two-Tone Backdrop: Deep Plum Upper Showcase Band Flowing Into Soft White Canvas */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[56%] bg-[#21172F]"
+      />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -48,19 +54,19 @@ export function GallerySection() {
           className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 sm:mb-14"
         >
           <div className="max-w-2xl">
-            <p className="text-sm font-semibold text-[#E5BC69] mb-2">
+            <p className="text-sm font-semibold text-[#D6B878] mb-2">
               Gallery
             </p>
-            <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white text-balance leading-[1.08]">
+            <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#FFFCFF] text-balance leading-[1.08]">
               Our White Force Urbania
             </h2>
           </div>
-          <p className="text-sm sm:text-base text-slate-300 max-w-sm leading-relaxed">
+          <p className="text-sm sm:text-base text-[#F1EAF7]/85 max-w-sm leading-relaxed">
             Genuine photographs of our vehicle. Select any image to view it in full screen.
           </p>
         </motion.div>
 
-        {/* Clean, Balanced 3-Column Equal-Height Grid */}
+        {/* Clean, Balanced 3-Column Equal-Height Grid with Crisp Soft White Frames */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 lg:gap-8">
           {photos.map((photo, index) => (
             <motion.button
@@ -76,19 +82,21 @@ export function GallerySection() {
               }}
               onClick={() => setLightboxIndex(index)}
               aria-label={`Open gallery photograph ${index + 1} of ${photos.length} in full screen`}
-              className="group relative aspect-[3/4] w-full rounded-2xl overflow-hidden bg-[#0B1320] border border-white/15 hover:border-[#E5BC69] shadow-xl transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5BC69]"
+              className="group relative aspect-[3/4] w-full rounded-2xl p-2 bg-[#FFFCFF] border border-[#D6B878]/45 hover:border-[#D6B878] shadow-xl transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D6B878]"
             >
-              <img
-                src={photo.image}
-                alt={photo.imageAlt}
-                loading="lazy"
-                decoding="async"
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-700 ease-out"
-              />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#101B2D]/35 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
-              <div className="absolute top-3.5 right-3.5 w-10 h-10 rounded-lg bg-[#101B2D]/85 text-white flex items-center justify-center opacity-85 group-hover:opacity-100 group-hover:bg-[#E5BC69] group-hover:text-[#101B2D] transition-colors">
-                <Maximize2 className="w-4 h-4" aria-hidden="true" />
+              <div className="relative w-full h-full rounded-xl overflow-hidden bg-[#21172F]">
+                <img
+                  src={photo.image}
+                  alt={photo.imageAlt}
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-700 ease-out"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#21172F]/35 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
+                <div className="absolute top-3 right-3 w-10 h-10 rounded-lg bg-[#21172F]/85 text-[#FFFCFF] flex items-center justify-center opacity-85 group-hover:opacity-100 group-hover:bg-[#D6B878] group-hover:text-[#21172F] transition-colors">
+                  <Maximize2 className="w-4 h-4" aria-hidden="true" />
+                </div>
               </div>
             </motion.button>
           ))}
@@ -106,18 +114,18 @@ export function GallerySection() {
             animate={{ opacity: 1 }}
             exit={prefersReducedMotion ? undefined : { opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 bg-[#101B2D]/95 backdrop-blur-sm flex flex-col justify-between p-4 sm:p-6"
+            className="fixed inset-0 z-50 bg-[#21172F]/95 backdrop-blur-sm flex flex-col justify-between p-4 sm:p-6"
             onClick={() => setLightboxIndex(null)}
           >
             <div
-              className="flex items-center justify-between gap-4 text-white max-w-6xl w-full mx-auto"
+              className="flex items-center justify-between gap-4 text-[#FFFCFF] max-w-6xl w-full mx-auto"
               onClick={(e) => e.stopPropagation()}
             >
               <div>
-                <p className="text-xs font-semibold text-[#E5BC69] tabular-nums">
+                <p className="text-xs font-semibold text-[#D6B878] tabular-nums">
                   {lightboxIndex + 1} / {photos.length}
                 </p>
-                <h3 className="font-display text-lg sm:text-xl font-bold text-white">
+                <h3 className="font-display text-lg sm:text-xl font-bold text-[#FFFCFF]">
                   {BUSINESS_CONFIG.vehicleName}
                 </h3>
               </div>
@@ -126,7 +134,7 @@ export function GallerySection() {
                 type="button"
                 onClick={() => setLightboxIndex(null)}
                 aria-label="Close image viewer"
-                className="w-11 h-11 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+                className="w-11 h-11 rounded-lg bg-[#49345F]/60 hover:bg-[#49345F] text-[#FFFCFF] flex items-center justify-center transition-colors cursor-pointer"
               >
                 <X className="w-6 h-6" />
               </button>
@@ -144,7 +152,7 @@ export function GallerySection() {
                   )
                 }
                 aria-label="Previous vehicle photo"
-                className="hidden sm:flex w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white items-center justify-center mr-4 shrink-0 transition-colors cursor-pointer"
+                className="hidden sm:flex w-11 h-11 rounded-full bg-[#49345F]/60 hover:bg-[#D6B878] hover:text-[#21172F] text-[#FFFCFF] items-center justify-center mr-4 shrink-0 transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-6 h-6" />
               </button>
@@ -156,7 +164,7 @@ export function GallerySection() {
                 }
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                className="max-h-[76vh] aspect-[3/4] rounded-2xl overflow-hidden border border-white/15 bg-[#0B1320] flex items-center justify-center"
+                className="max-h-[76vh] aspect-[3/4] rounded-2xl overflow-hidden border border-[#D6B878]/45 bg-[#21172F] flex items-center justify-center"
               >
                 <img
                   src={activePhoto.image}
@@ -172,7 +180,7 @@ export function GallerySection() {
                   setLightboxIndex((lightboxIndex + 1) % photos.length)
                 }
                 aria-label="Next vehicle photo"
-                className="hidden sm:flex w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white items-center justify-center ml-4 shrink-0 transition-colors cursor-pointer"
+                className="hidden sm:flex w-11 h-11 rounded-full bg-[#49345F]/60 hover:bg-[#D6B878] hover:text-[#21172F] text-[#FFFCFF] items-center justify-center ml-4 shrink-0 transition-colors cursor-pointer"
               >
                 <ChevronRight className="w-6 h-6" />
               </button>
@@ -182,7 +190,7 @@ export function GallerySection() {
               className="max-w-3xl w-full mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left"
               onClick={(e) => e.stopPropagation()}
             >
-              <p className="text-sm text-slate-200">
+              <p className="text-sm text-[#F1EAF7]">
                 {BUSINESS_CONFIG.name} · {BUSINESS_CONFIG.vehicleName}
               </p>
               <div className="flex sm:hidden items-center gap-3">
@@ -193,7 +201,7 @@ export function GallerySection() {
                       (lightboxIndex - 1 + photos.length) % photos.length
                     )
                   }
-                  className="px-4 py-2 rounded-lg bg-white/10 text-white text-sm font-medium"
+                  className="px-4 py-2 rounded-lg bg-[#49345F]/60 text-[#FFFCFF] text-sm font-medium"
                 >
                   Prev
                 </button>
@@ -202,7 +210,7 @@ export function GallerySection() {
                   onClick={() =>
                     setLightboxIndex((lightboxIndex + 1) % photos.length)
                   }
-                  className="px-4 py-2 rounded-lg bg-white/10 text-white text-sm font-medium"
+                  className="px-4 py-2 rounded-lg bg-[#49345F]/60 text-[#FFFCFF] text-sm font-medium"
                 >
                   Next
                 </button>

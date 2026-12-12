@@ -18,9 +18,9 @@ export function WhyChooseSection() {
   return (
     <section
       id="why-choose"
-      className="relative py-20 sm:py-28 bg-[#101B2D] text-white overflow-hidden"
+      className="relative py-20 sm:py-28 bg-[#21172F] text-[#FFFCFF] overflow-hidden"
     >
-      {/* Subtle Monochrome Background Photograph inspired by reference template */}
+      {/* Subtle Monochrome Background Photograph */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
@@ -33,7 +33,7 @@ export function WhyChooseSection() {
           referrerPolicy="no-referrer"
           className="w-full h-full object-cover object-center opacity-15 grayscale"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#101B2D]/90 via-[#101B2D]/80 to-[#101B2D]/95" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#21172F]/92 via-[#21172F]/82 to-[#21172F]/95" />
       </div>
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -44,15 +44,15 @@ export function WhyChooseSection() {
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           className="text-center max-w-2xl mx-auto mb-14"
         >
-          <p className="text-sm font-semibold text-[#E5BC69] mb-2">
+          <p className="text-sm font-semibold text-[#B9A1D1] mb-2">
             {BUSINESS_CONFIG.name}
           </p>
-          <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white text-balance leading-[1.08]">
+          <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#FFFCFF] text-balance leading-[1.08]">
             Why Choose Sampa Tours and Travels?
           </h2>
         </motion.div>
 
-        {/* Clean 2x2 Grid with Circular Gold Icons */}
+        {/* Clean 2x2 Grid with Circular Champagne Gold Icons */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
           {BUSINESS_CONFIG.whyChoosePoints.map((point, idx) => {
             const Icon =
@@ -71,14 +71,14 @@ export function WhyChooseSection() {
                 }}
                 className="flex items-start gap-5"
               >
-                <div className="w-12 h-12 rounded-full bg-[#E5BC69] text-[#101B2D] flex items-center justify-center shrink-0 shadow-lg">
+                <div className="w-12 h-12 rounded-full bg-[#D6B878] text-[#21172F] flex items-center justify-center shrink-0 shadow-lg ring-1 ring-[#FFFCFF]/20">
                   <Icon className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <h3 className="font-display text-xl font-bold text-white">
+                  <h3 className="font-display text-xl font-bold text-[#FFFCFF]">
                     {point.title}
                   </h3>
-                  <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed">
+                  <p className="mt-2 text-sm sm:text-base text-[#F1EAF7]/85 leading-relaxed">
                     {point.description}
                   </p>
                 </div>

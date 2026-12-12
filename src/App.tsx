@@ -42,7 +42,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#101B2D] overflow-x-clip">
+    <div className="min-h-screen flex flex-col bg-[#FFFCFF] text-[#21172F] overflow-x-clip">
       <ScrollProgressBar />
       <Header />
 

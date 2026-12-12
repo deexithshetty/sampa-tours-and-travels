@@ -6,7 +6,7 @@ export function EditorialMarqueeStrip() {
   return (
     <div
       aria-label="Travel services highlights"
-      className="relative z-10 bg-[#101B2D] text-white border-y border-white/10 py-5 sm:py-6 overflow-hidden select-none"
+      className="relative z-10 bg-[#21172F] text-[#FFFCFF] border-y border-[#B9A1D1]/20 py-5 sm:py-6 overflow-hidden select-none"
     >
       <div className="animate-marquee-strip items-center">
         {[0, 1].map((dupIndex) => (
@@ -18,12 +18,12 @@ export function EditorialMarqueeStrip() {
             {items.map((item) => (
               <span
                 key={`${dupIndex}-${item}`}
-                className="inline-flex items-center font-display text-xs sm:text-sm font-semibold tracking-[0.22em] text-white whitespace-nowrap"
+                className="inline-flex items-center font-display text-xs sm:text-sm font-semibold tracking-[0.22em] text-[#FFFCFF] whitespace-nowrap"
               >
                 <span className="px-5 sm:px-7">{item}</span>
                 <span
                   aria-hidden="true"
-                  className="text-[#E5BC69] text-sm leading-none"
+                  className="text-[#D6B878] text-sm leading-none"
                 >
                   ✦
                 </span>

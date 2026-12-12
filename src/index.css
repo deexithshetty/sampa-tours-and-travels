@@ -4,9 +4,12 @@
   --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-script: "Caveat", cursive;
-  --color-navy-deep: #101B2D;
-  --color-gold-accent: #E5BC69;
-  --color-ivory-light: #F7F2E8;
+  --color-plum-deep: #21172F;
+  --color-purple-royal: #49345F;
+  --color-lavender: #B9A1D1;
+  --color-lavender-soft: #F1EAF7;
+  --color-gold-champagne: #D6B878;
+  --color-white-soft: #FFFCFF;
 }
 
 @layer base {

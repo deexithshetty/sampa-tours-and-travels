@@ -78,7 +78,7 @@ export function HeroEnquiryBand() {
   return (
     <section
       aria-label="Group travel planning enquiry"
-      className="relative z-10 bg-[#F7F2E8] text-[#101B2D] border-b border-[#101B2D]/10"
+      className="relative z-10 bg-[#FFFCFF] text-[#21172F] border-b border-[#B9A1D1]/30"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 lg:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -90,20 +90,20 @@ export function HeroEnquiryBand() {
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-6"
           >
-            <p className="text-sm font-semibold text-[#8A6118] mb-2">
+            <p className="text-sm font-semibold text-[#49345F] mb-2">
               {BUSINESS_CONFIG.name} · Group &amp; Custom Travel
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-tight text-[#101B2D] text-balance leading-[1.08]">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-tight text-[#21172F] text-balance leading-[1.08]">
               Plan a Comfortable Journey Together
             </h2>
-            <p className="mt-4 text-base sm:text-lg text-[#374151] leading-relaxed max-w-xl">
+            <p className="mt-4 text-base sm:text-lg text-[#49345F]/90 leading-relaxed max-w-xl">
               Planning a family vacation, temple pilgrimage, corporate outing, or group tour? Tell us where you are travelling and our team will suggest the ideal vehicle—from our white Force Urbania to Tempo Travellers, Buses, and family cars.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-4">
               <a
                 href={BUSINESS_CONFIG.contact.phoneHref}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-[#101B2D] bg-[#E5BC69] hover:bg-[#101B2D] hover:text-white rounded-lg transition-colors whitespace-nowrap shadow-sm"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-[#21172F] bg-[#D6B878] hover:bg-[#21172F] hover:text-[#FFFCFF] rounded-lg transition-colors whitespace-nowrap shadow-sm"
               >
                 <Phone className="w-4 h-4" aria-hidden="true" />
                 <span>Call {BUSINESS_CONFIG.contact.phoneDisplay}</span>
@@ -111,18 +111,18 @@ export function HeroEnquiryBand() {
 
               <a
                 href="#vehicles"
-                className="group inline-flex items-center gap-2 text-sm font-semibold text-[#101B2D] hover:text-[#8A6118] transition-colors whitespace-nowrap"
+                className="group inline-flex items-center gap-2 text-sm font-semibold text-[#21172F] hover:text-[#49345F] transition-colors whitespace-nowrap"
               >
                 <span>View Vehicle Options</span>
                 <ArrowRight
-                  className="w-4 h-4 text-[#8A6118] transition-transform duration-150 group-hover:translate-x-1"
+                  className="w-4 h-4 text-[#49345F] transition-transform duration-150 group-hover:translate-x-1"
                   aria-hidden="true"
                 />
               </a>
             </div>
           </motion.div>
 
-          {/* Right Column: Deep Navy Quick Trip Enquiry Box */}
+          {/* Right Column: Deep Plum Quick Trip Enquiry Box */}
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -134,19 +134,19 @@ export function HeroEnquiryBand() {
             }}
             className="lg:col-span-6"
           >
-            <div className="bg-[#101B2D] text-white rounded-2xl p-6 sm:p-7 shadow-xl border border-[#101B2D]">
+            <div className="bg-[#21172F] text-[#FFFCFF] rounded-2xl p-6 sm:p-7 shadow-xl border border-[#D6B878]/30">
               {preparedUrl ? (
                 <div className="space-y-4">
                   <div className="flex items-start gap-3">
                     <CheckCircle2
-                      className="w-6 h-6 text-[#E5BC69] shrink-0 mt-0.5"
+                      className="w-6 h-6 text-[#D6B878] shrink-0 mt-0.5"
                       aria-hidden="true"
                     />
                     <div>
-                      <h3 className="font-display text-lg font-bold text-white">
+                      <h3 className="font-display text-lg font-bold text-[#FFFCFF]">
                         Trip Note Ready on WhatsApp
                       </h3>
-                      <p className="mt-1 text-sm text-slate-300">
+                      <p className="mt-1 text-sm text-[#F1EAF7]/85">
                         Your message for {BUSINESS_CONFIG.name} is ready. Tap below if WhatsApp did not open automatically.
                       </p>
                     </div>
@@ -157,7 +157,7 @@ export function HeroEnquiryBand() {
                       href={preparedUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-[#101B2D] bg-[#E5BC69] hover:bg-white rounded-lg transition-colors whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-[#21172F] bg-[#D6B878] hover:bg-[#FFFCFF] rounded-lg transition-colors whitespace-nowrap"
                     >
                       <MessageCircle className="w-4 h-4" aria-hidden="true" />
                       <span>Open WhatsApp</span>
@@ -167,7 +167,7 @@ export function HeroEnquiryBand() {
                     <button
                       type="button"
                       onClick={() => setPreparedUrl(null)}
-                      className="text-sm font-medium text-slate-300 hover:text-white underline cursor-pointer"
+                      className="text-sm font-medium text-[#B9A1D1] hover:text-[#FFFCFF] underline cursor-pointer"
                     >
                       Send Another Note
                     </button>
@@ -180,10 +180,10 @@ export function HeroEnquiryBand() {
                   className="space-y-3.5"
                 >
                   <div className="flex flex-wrap items-baseline justify-between gap-2 pb-1">
-                    <h3 className="font-display text-xl font-bold text-white">
+                    <h3 className="font-display text-xl font-bold text-[#FFFCFF]">
                       Quick Trip Enquiry
                     </h3>
-                    <span className="text-xs font-medium text-[#E5BC69]">
+                    <span className="text-xs font-medium text-[#D6B878]">
                       Replies via WhatsApp
                     </span>
                   </div>
@@ -198,7 +198,7 @@ export function HeroEnquiryBand() {
                         setForm((prev) => ({ ...prev, name: e.target.value }));
                         if (error) setError(null);
                       }}
-                      className="w-full px-3.5 py-2.5 text-base sm:text-sm rounded-lg bg-white text-[#101B2D] placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#E5BC69]"
+                      className="w-full px-3.5 py-2.5 text-base sm:text-sm rounded-lg bg-white text-[#21172F] placeholder:text-[#49345F]/55 focus:outline-none focus:ring-2 focus:ring-[#D6B878]"
                     />
 
                     <input
@@ -210,7 +210,7 @@ export function HeroEnquiryBand() {
                         setForm((prev) => ({ ...prev, phone: e.target.value }));
                         if (error) setError(null);
                       }}
-                      className="w-full px-3.5 py-2.5 text-base sm:text-sm rounded-lg bg-white text-[#101B2D] placeholder:text-slate-500 tabular-nums focus:outline-none focus:ring-2 focus:ring-[#E5BC69]"
+                      className="w-full px-3.5 py-2.5 text-base sm:text-sm rounded-lg bg-white text-[#21172F] placeholder:text-[#49345F]/55 tabular-nums focus:outline-none focus:ring-2 focus:ring-[#D6B878]"
                     />
                   </div>
 
@@ -223,11 +223,11 @@ export function HeroEnquiryBand() {
                       setForm((prev) => ({ ...prev, tripNote: e.target.value }));
                       if (error) setError(null);
                     }}
-                    className="w-full px-3.5 py-2.5 text-base sm:text-sm rounded-lg bg-white text-[#101B2D] placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#E5BC69]"
+                    className="w-full px-3.5 py-2.5 text-base sm:text-sm rounded-lg bg-white text-[#21172F] placeholder:text-[#49345F]/55 focus:outline-none focus:ring-2 focus:ring-[#D6B878]"
                   />
 
                   {error && (
-                    <p className="text-xs text-red-400" role="alert">
+                    <p className="text-xs text-rose-300" role="alert">
                       {error}
                     </p>
                   )}
@@ -235,7 +235,7 @@ export function HeroEnquiryBand() {
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
                     <button
                       type="submit"
-                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-[#101B2D] bg-[#E5BC69] hover:bg-white rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-[#21172F] bg-[#D6B878] hover:bg-[#FFFCFF] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
                     >
                       <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                       <span>Enquire on WhatsApp</span>
@@ -243,7 +243,7 @@ export function HeroEnquiryBand() {
 
                     <a
                       href="#contact"
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-[#E5BC69] transition-colors whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[#B9A1D1] hover:text-[#D6B878] transition-colors whitespace-nowrap"
                     >
                       <span>Need full date &amp; route fields?</span>
                       <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
