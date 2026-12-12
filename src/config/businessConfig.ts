@@ -1,330 +1,390 @@
 /**
- * Central Business Configuration for Sampa Tours and Travels
- * ----------------------------------------------------------
- * Update business contact details, WhatsApp number, services,
- * vehicles, destinations, and About copy here. Changes made in
- * this file automatically update across the entire website.
+ * Central Business Configuration – Sampa Tours and Travels
+ * ---------------------------------------------------------
+ * Single-source configuration for business identity, phone/WhatsApp links,
+ * real Force Urbania photos, services, vehicle options, customer reviews, and developer credit.
  */
 
-export interface ServiceItem {
+export interface UrbaniaPhoto {
+  id: string;
+  image: string;
+  imageAlt: string;
+}
+
+export interface ServiceOffering {
   id: string;
   number: string;
   title: string;
   description: string;
-  image: string;
-  imageAlt: string;
-  bookingNote: string;
+  tripTypeValue: string;
 }
 
-export interface VehicleCategory {
+export interface VehicleOption {
   id: string;
   name: string;
-  summary: string;
-  /** Editable placeholder: replace with actual vehicle models once confirmed by the owner */
-  modelsPlaceholder: string;
-  /** Editable placeholder: replace with confirmed seating capacities once ready */
-  capacityPlaceholder: string;
-  /** Editable placeholder: replace with confirmed pricing or tariff notes once ready */
-  pricingPlaceholder: string;
-  image: string;
-  imageAlt: string;
+  isHighlighted?: boolean;
+  subtitle: string;
+  image?: string;
+  imageAlt?: string;
+  tripTypeValue: string;
 }
 
-export interface DestinationItem {
-  id: string;
-  name: string;
-  region: string;
-  description: string;
-  image: string;
-  imageAlt: string;
+export interface NavItem {
+  label: string;
+  href: string;
+  sectionId: string;
 }
+
+export interface GoogleReviewItem {
+  id: string;
+  reviewerName: string;
+  rating: 5;
+  dateLabel: string;
+  reviewText: string;
+}
+
+const env = import.meta.env;
+
+const rawPhone =
+  (env.VITE_BUSINESS_PHONE as string | undefined) || '+91 9591308770';
+const rawWhatsappDigits =
+  ((env.VITE_WHATSAPP_NUMBER as string | undefined) || '916364674535').replace(
+    /\D/g,
+    ''
+  );
+const whatsappDisplay =
+  (env.VITE_WHATSAPP_DISPLAY as string | undefined) || '+91 6364674535';
+
+/** Actual uploaded Sampa Force Urbania photographs */
+export const UPLOADED_URBANIA_PHOTOS = {
+  frontSide:
+    '/assets/aistudio/WhatsApp_Image_2026-12-05_at_7.45.38_PM_c4f6906a.jpeg',
+  rearSide:
+    '/assets/aistudio/WhatsApp_Image_2026-12-05_at_7.46.37_PM_e288a16f.jpeg',
+  frontTemple:
+    '/assets/aistudio/WhatsApp_Image_2026-12-05_at_7.46.46_PM_7bff9a0f.jpeg',
+  frontStreet:
+    '/assets/aistudio/WhatsApp_Image_2026-12-05_at_7.46.48_PM_468944b8.jpeg',
+} as const;
 
 export const BUSINESS_CONFIG = {
   name: 'Sampa Tours and Travels',
-  heroHeading: 'Your Journey, Our Responsibility.',
-  heroSubheading:
-    'Reliable taxi services for local travel, outstation trips and memorable journeys.',
-  regionLabel: 'Kundapura · Udupi · Coastal Karnataka',
+  tagline: 'Comfortable Journeys. Memorable Memories.',
+  positioning:
+    'Group Tours · Customised Travel · Force Urbania, Tempo Traveller, Bus & Cars',
+  vehicleName: 'White Force Urbania Tempo Traveller',
+  shortVehicleName: 'Force Urbania',
 
-  /**
-   * Business contact details.
-   * `whatsappNumber` must be digits only with country code (e.g., 919632494070).
-   */
+  hero: {
+    headline: 'Every Journey Begins Together.',
+    subheading:
+      'From family holidays and group tours to pilgrimage journeys and customised travel packages, travel comfortably with Sampa Tours and Travels.',
+    primaryCta: 'Explore Our Services',
+    secondaryCta: 'Plan Your Trip',
+    vehicleImageSrc: UPLOADED_URBANIA_PHOTOS.frontSide,
+    vehicleCutoutSrc: '/assets/urbania-hero-cutout.png',
+    vehicleImageAlt:
+      'White Sampa Force Urbania Tempo Traveller front-side view',
+  },
+
+  marqueeItems: [
+    'GROUP TOURS',
+    'FAMILY TRIPS',
+    'PILGRIMAGE TOURS',
+    'CORPORATE TRAVEL',
+    'WEEKEND GETAWAYS',
+    'CUSTOMISED PACKAGES',
+  ],
+
+  about: {
+    heading: 'More Than Just a Journey.',
+    description:
+      'At Sampa Tours and Travels, we bring people together through comfortable journeys and memorable travel experiences. From family outings and group tours to pilgrimage journeys and customised travel plans, we help make every trip special.',
+    imageSrc: UPLOADED_URBANIA_PHOTOS.frontStreet,
+    imageAlt:
+      'White Sampa Force Urbania Tempo Traveller parked ahead of group travel',
+  },
+
   contact: {
-    phoneDisplay: '+91 96324 94070',
-    phoneHref: 'tel:+919632494070',
-    whatsappNumber: '919632494070',
-    isPlaceholderNumber: false,
-    email: 'enquiry@sampatours.example',
-    serviceHours: 'Open for bookings — confirm operating hours with owner',
+    phoneDisplay: '+91 9591308770',
+    phoneHref: `tel:+${rawPhone.replace(/\D/g, '')}`,
+    whatsappNumber: rawWhatsappDigits,
+    whatsappDisplay,
+    instagramUrl:
+      (env.VITE_INSTAGRAM_URL as string | undefined) ||
+      'https://www.instagram.com/tourtravelssampa/',
+    instagramHandle: '@tourtravelssampa',
+    googleReviewsUrl:
+      (env.VITE_GOOGLE_REVIEWS_URL as string | undefined) ||
+      'https://share.google/mCOHRpX8CqBQcSgvr',
+    googleMapsUrl:
+      (env.VITE_GOOGLE_MAPS_URL as string | undefined) ||
+      'https://www.google.com/maps/place/Sampa+Tours+and+Travels/@13.57469,74.6978665,17z/',
+    locationShort: 'Koteshwara, Kundapura, Karnataka.',
     addressLine1: 'Hitha Complex, NH 66, Gopadi',
     addressLine2: 'Koteshwara, Kundapura, Udupi, Karnataka – 576222',
     fullAddress:
       'Hitha Complex, NH 66, Gopadi, Koteshwara, Kundapura, Udupi, Karnataka – 576222',
-    googleMapsUrl:
-      'https://www.google.com/maps/place/Sampa+Tours+and+Travels/@13.57469,74.6978665,17z/',
-    googleMapsEmbedUrl:
-      'https://maps.google.com/maps?q=13.57469,74.6978665+(Sampa+Tours+and+Travels)&t=&z=17&ie=UTF8&iwloc=B&output=embed',
-    coordinates: {
-      lat: 13.57469,
-      lng: 74.6978665,
-    },
   },
 
-  heroImage: {
-    src: '/src/assets/images/hero_scenic_taxi_1795257318939.jpg',
-    alt: 'White passenger taxi travelling along a scenic palm-lined coastal Karnataka highway at golden hour',
+  developerCredit: {
+    text: 'Designed & Developed by DG Web Studios',
+    name: 'DG Web Studios',
+    url: 'https://dgwebstudios.com',
   },
+
+  navLinks: [
+    { label: 'Home', href: '#home', sectionId: 'home' },
+    { label: 'About', href: '#about', sectionId: 'about' },
+    { label: 'Services', href: '#services', sectionId: 'services' },
+    { label: 'Vehicles', href: '#vehicles', sectionId: 'vehicles' },
+    { label: 'Gallery', href: '#gallery', sectionId: 'gallery' },
+    { label: 'Contact', href: '#contact', sectionId: 'contact' },
+  ] as NavItem[],
 
   /**
-   * Editable Services List
-   * Add, edit, or reorder services here.
+   * Unique white Force Urbania exterior photographs for the Gallery (no duplicate crops)
+   */
+  urbaniaPhotos: [
+    {
+      id: 'urbania-view-1',
+      image: UPLOADED_URBANIA_PHOTOS.frontSide,
+      imageAlt: 'White Sampa Force Urbania Tempo Traveller parked on street',
+    },
+    {
+      id: 'urbania-view-2',
+      image: UPLOADED_URBANIA_PHOTOS.frontTemple,
+      imageAlt: 'White Sampa Force Urbania Tempo Traveller outside temple',
+    },
+    {
+      id: 'urbania-view-3',
+      image: UPLOADED_URBANIA_PHOTOS.rearSide,
+      imageAlt: 'White Sampa Force Urbania Tempo Traveller with Sampa Travels branding',
+    },
+  ] as UrbaniaPhoto[],
+
+  /**
+   * 01-09 Travel services
    */
   services: [
     {
-      id: 'local-taxi',
+      id: 'group-tours',
       number: '01',
-      title: 'Local Taxi Services',
-      description:
-        'Convenient point-to-point pickups, town errands, hospital visits, and daily travel across Kundapura, Koteshwara, Udupi, and nearby areas.',
-      image: '/src/assets/images/service_local_taxi_1795257320394.jpg',
-      imageAlt: 'Clean white sedan taxi travelling through a sunlit coastal town street',
-      bookingNote: 'Enquiry for Local Taxi Service',
-    },
-    {
-      id: 'outstation-taxi',
-      number: '02',
-      title: 'Outstation Taxi Services',
-      description:
-        'Comfortable one-way drops and round-trip highway journeys connecting coastal Karnataka with destinations across the state and neighbouring regions.',
-      image: '/src/assets/images/service_outstation_trip_1795257319699.jpg',
-      imageAlt: 'Passenger car travelling along a scenic green coastal highway at golden hour',
-      bookingNote: 'Enquiry for Outstation Taxi Service',
-    },
-    {
-      id: 'airport-transfers',
-      number: '03',
-      title: 'Airport Transfers',
-      description:
-        'Planned pickups and timely drop-offs for Mangalore International Airport and regional railway stations so your schedule stays stress-free.',
-      image: '/src/assets/images/service_airport_transfer_1795257319775.jpg',
-      imageAlt: 'White sedan waiting neatly at an airport arrivals pickup curbside',
-      bookingNote: 'Enquiry for Airport Transfer',
+      title: 'Group Tours',
+      description: 'Comfortable travel arrangements for groups.',
+      tripTypeValue: 'Group Tours',
     },
     {
       id: 'family-trips',
-      number: '04',
+      number: '02',
       title: 'Family Trips',
-      description:
-        'Relaxed, private vehicle bookings suited for family visits, temple pilgrimages, functions, and weekend getaways at your own pace.',
-      image: '/src/assets/images/service_family_trip_1795257320054.jpg',
-      imageAlt: 'Family enjoying a coastal sunset viewpoint beside a parked white SUV',
-      bookingNote: 'Enquiry for Family Trip',
+      description: 'Travel arrangements for family holidays and outings.',
+      tripTypeValue: 'Family Trips',
     },
     {
-      id: 'tourist-sightseeing',
+      id: 'pilgrimage-tours',
+      number: '03',
+      title: 'Pilgrimage Tours',
+      description: 'Trips to temples and religious destinations.',
+      tripTypeValue: 'Pilgrimage Tours',
+    },
+    {
+      id: 'corporate-travel',
+      number: '04',
+      title: 'Corporate Travel',
+      description: 'Transport arrangements for company trips and group outings.',
+      tripTypeValue: 'Corporate Travel',
+    },
+    {
+      id: 'weekend-getaways',
       number: '05',
-      title: 'Tourist Sightseeing',
-      description:
-        'Flexible coastal and Western Ghats sightseeing itineraries covering beaches, heritage temples, viewpoints, and local landmarks.',
-      image: '/src/assets/images/service_sightseeing_1795257319195.jpg',
-      imageAlt: 'Coastal Karnataka backwaters and historic riverside stone architecture',
-      bookingNote: 'Enquiry for Tourist Sightseeing',
+      title: 'Weekend Getaways',
+      description: 'Travel for short holidays and weekend trips.',
+      tripTypeValue: 'Weekend Getaways',
     },
     {
-      id: 'group-travel',
+      id: 'customised-packages',
       number: '06',
-      title: 'Group Travel and Van Rentals',
-      description:
-        'Spacious van and traveller rentals for group pilgrimages, wedding guests, corporate outings, and extended family tours.',
-      image: '/src/assets/images/service_group_travel_1795257319445.jpg',
-      imageAlt: 'White tourist van travelling along a palm-lined coastal highway',
-      bookingNote: 'Enquiry for Group Travel / Van Rental',
+      title: 'Customised Tour Packages',
+      description: 'Travel plans based on customer requirements.',
+      tripTypeValue: 'Customised Tour Packages',
     },
-  ] as ServiceItem[],
+    {
+      id: 'local-outstation',
+      number: '07',
+      title: 'Local and Outstation Travel',
+      description: 'Travel for nearby destinations and longer journeys.',
+      tripTypeValue: 'Local and Outstation Travel',
+    },
+    {
+      id: 'airport-transfers',
+      number: '08',
+      title: 'Airport Transfers',
+      description: 'Pickup and drop travel arrangements.',
+      tripTypeValue: 'Airport Transfers',
+    },
+    {
+      id: 'wedding-event-transport',
+      number: '09',
+      title: 'Wedding and Event Transport',
+      description: 'Vehicle arrangements for events and group transportation.',
+      tripTypeValue: 'Wedding and Event Transport',
+    },
+  ] as ServiceOffering[],
 
   /**
-   * Editable Vehicle Showcase
-   * Placeholders are intentionally kept editable until the owner provides exact
-   * models, seating capacities, and fare details.
+   * Vehicle options offered by Sampa Tours and Travels (no unconfirmed capacities or specs)
    */
-  vehicles: [
+  vehicleOptions: [
     {
-      id: 'sedan',
-      name: 'Sedan',
-      summary:
-        'Well-suited for solo travellers, couples, airport transfers, and comfortable point-to-point city or highway rides.',
-      modelsPlaceholder: 'Available models confirmed on enquiry',
-      capacityPlaceholder: 'Seating capacity editable by owner',
-      pricingPlaceholder: 'Fare details shared based on route',
-      image: '/src/assets/images/vehicle_sedan_1795257318979.jpg',
-      imageAlt: 'Sample pearl-white sedan parked neatly on a coastal promenade',
-    },
-    {
-      id: 'suv',
-      name: 'SUV',
-      summary:
-        'Extra cabin space and luggage room for family road trips, temple circuits, and multi-day outstation travel.',
-      modelsPlaceholder: 'Available models confirmed on enquiry',
-      capacityPlaceholder: 'Seating capacity editable by owner',
-      pricingPlaceholder: 'Fare details shared based on route',
-      image: '/src/assets/images/vehicle_suv_1795257319332.jpg',
-      imageAlt: 'Sample spacious white SUV parked at a scenic coastal overlook',
+      id: 'force-urbania',
+      name: 'White Force Urbania Tempo Traveller',
+      isHighlighted: true,
+      subtitle:
+        'Our primary highlight for group travel, family trips, pilgrimage journeys, and long-distance comfort.',
+      image: UPLOADED_URBANIA_PHOTOS.rearSide,
+      imageAlt:
+        'White Sampa Force Urbania Tempo Traveller rear and side branding view',
+      tripTypeValue: 'Force Urbania',
     },
     {
       id: 'tempo-traveller',
       name: 'Tempo Traveller',
-      summary:
-        'Designed for larger groups travelling together for pilgrimages, weddings, coastal sightseeing, and outstation tours.',
-      modelsPlaceholder: 'Available configurations confirmed on enquiry',
-      capacityPlaceholder: 'Group seating capacity editable by owner',
-      pricingPlaceholder: 'Fare details shared based on itinerary',
-      image: '/src/assets/images/vehicle_tempo_traveller_1795257319574.jpg',
-      imageAlt: 'Sample white high-roof tourist Tempo Traveller parked on a palm-lined driveway',
+      subtitle: 'Arranged for group travel, family tours, and outstation journeys.',
+      tripTypeValue: 'Tempo Traveller',
     },
     {
-      id: 'other-vehicles',
-      name: 'Other Available Vehicles',
-      summary:
-        'Additional passenger vehicles arranged according to your travel distance, luggage needs, and group size.',
-      modelsPlaceholder: 'Custom options available upon request',
-      capacityPlaceholder: 'Matched to passenger count on enquiry',
-      pricingPlaceholder: 'Custom quote provided via WhatsApp',
-      image: '/src/assets/images/vehicle_other_options_1795257319808.jpg',
-      imageAlt: 'Sample compact car and multi-purpose passenger vehicle on a sunlit driveway',
+      id: 'bus',
+      name: 'Bus',
+      subtitle: 'Coordinated for larger group travel, weddings, and institutional outings.',
+      tripTypeValue: 'Bus',
     },
-  ] as VehicleCategory[],
+    {
+      id: 'toyota-innova',
+      name: 'Toyota Innova',
+      subtitle: 'Available for family trips, corporate travel, and outstation journeys.',
+      tripTypeValue: 'Toyota Innova',
+    },
+    {
+      id: 'toyota-innova-crysta',
+      name: 'Toyota Innova Crysta',
+      subtitle: 'Arranged for family travel, executive trips, and airport transfers.',
+      tripTypeValue: 'Toyota Innova Crysta',
+    },
+    {
+      id: 'swift-dzire',
+      name: 'Swift Dzire',
+      subtitle: 'Suitable for local travel, airport transfers, and smaller trips.',
+      tripTypeValue: 'Swift Dzire',
+    },
+  ] as VehicleOption[],
+
+  whyChoosePoints: [
+    {
+      id: 'multiple-vehicles',
+      title: 'Multiple Vehicle Options',
+      description:
+        'From our white Force Urbania Tempo Traveller to Tempo Travellers, Buses, and family cars.',
+    },
+    {
+      id: 'group-arrangements',
+      title: 'Group Travel Arrangements',
+      description:
+        'Well-coordinated transport planned around keeping families and travel groups together.',
+    },
+    {
+      id: 'customised-planning',
+      title: 'Customised Travel Planning',
+      description:
+        'Flexible itineraries tailored to your group’s destinations, schedule, and travel requirements.',
+    },
+    {
+      id: 'families-and-groups',
+      title: 'Journeys for Families and Groups',
+      description:
+        'Dependable arrangements for family vacations, temple tours, corporate trips, and celebrations.',
+    },
+  ] as const,
 
   /**
-   * Popular Coastal Karnataka Destinations
+   * Exact customer reviews supplied from Google Reviews
    */
-  destinations: [
+  googleReviews: [
     {
-      id: 'udupi',
-      name: 'Udupi',
-      region: 'Udupi District',
-      description:
-        'Renowned for Sri Krishna Matha, Malpe Beach, St. Mary’s Island, and peaceful coastal culture.',
-      image: '/src/assets/images/dest_udupi_1795257319276.jpg',
-      imageAlt: 'Malpe Beach and St. Marys Island shoreline in Udupi at golden hour',
+      id: 'review-rachithapriya',
+      reviewerName: 'Rachithapriya_n poojary',
+      rating: 5,
+      dateLabel: '2 months ago',
+      reviewText:
+        'Excellent service and a very comfortable travel experience. The staff were friendly, professional, and helpful throughout the journey. The vehicle was clean and well-maintained, and everything was well organised. Really happy with the service.',
     },
     {
-      id: 'kundapura',
-      name: 'Kundapura',
-      region: 'Udupi District',
-      description:
-        'Home to Kodi Beach, tranquil river backwaters, and a convenient coastal gateway along NH 66.',
-      image: '/src/assets/images/dest_kundapura_1795257318625.jpg',
-      imageAlt: 'Kundapura backwaters and Kodi Beach meeting the Arabian Sea at sunset',
+      id: 'review-betty',
+      reviewerName: 'Betty Kanyiri Chesi',
+      rating: 5,
+      dateLabel: '1 month ago',
+      reviewText:
+        'The driver is cool, good, knowledgeable, professional. The vehicle was very clean and comfortable.',
     },
     {
-      id: 'kollur',
-      name: 'Kollur',
-      region: 'Western Ghats Foothills',
-      description:
-        'A revered pilgrimage destination set amid the misty hills near Sri Mookambika Temple and Kodachadri.',
-      image: '/src/assets/images/dest_kollur_1795257318880.jpg',
-      imageAlt: 'Misty green Western Ghats valley surrounding Kollur in morning sunlight',
+      id: 'review-robs',
+      reviewerName: 'Robs Dsouza',
+      rating: 5,
+      dateLabel: '3 months ago',
+      reviewText:
+        'Excellent service and a very comfortable journey. The vehicle was clean, well-maintained, and spacious. The driver was friendly, polite, and drove safely throughout the trip. The service was punctual and reliable. Overall, we had a wonderful travel experience. Highly recommended for anyone looking for a safe and comfortable journey.',
     },
     {
-      id: 'murudeshwar',
-      name: 'Murudeshwar',
-      region: 'Uttara Kannada Coast',
-      description:
-        'Scenic coastal headland famed for its temple tower overlooking the Arabian Sea and sunlit beaches.',
-      image: '/src/assets/images/dest_murudeshwar_1795257319018.jpg',
-      imageAlt: 'Murudeshwar temple headland and curved golden sandy beach along the Arabian Sea',
+      id: 'review-pragathi',
+      reviewerName: 'Pragathi Kotian',
+      rating: 5,
+      dateLabel: '2 months ago',
+      reviewText:
+        'I had a comfortable and well organised journey with Sampa Tours and Travels. The vehicle was very clean and driver was polite and professional. Overall service was very good.',
     },
     {
-      id: 'mangalore',
-      name: 'Mangalore',
-      region: 'Dakshina Kannada',
-      description:
-        'Major coastal port city, airport hub, beaches, temples, and business destination along the coast.',
-      image: '/src/assets/images/dest_mangalore_1795257318998.jpg',
-      imageAlt: 'Mangalore coastline and palm-lined beach glowing at sunset',
+      id: 'review-akshata',
+      reviewerName: 'Akshata Karkera',
+      rating: 5,
+      dateLabel: '4 months ago',
+      reviewText:
+        'Wonderful experience. Had an amazing trip. The vehicle was clean and very comfortable. The rider knew the route well and it was a safe journey. I highly recommend opting for Sampa Tours and Travels for a stress free and smooth journey.',
     },
-    {
-      id: 'dharmasthala',
-      name: 'Dharmasthala',
-      region: 'Dakshina Kannada',
-      description:
-        'Peaceful pilgrimage town nestled beside the lush green valley of the Netravati River.',
-      image: '/src/assets/images/dest_dharmasthala_1795257319016.jpg',
-      imageAlt: 'Lush forested valley and calm Netravati riverbank near Dharmasthala',
-    },
-  ] as DestinationItem[],
-
-  /**
-   * About Us — Short, honest introduction without invented history or metrics.
-   */
-  about: {
-    heading: 'Dependable Travel Support Across Coastal Karnataka',
-    paragraphs: [
-      'Sampa Tours and Travels is based along NH 66 in Koteshwara, Kundapura, serving travellers across Udupi, Kundapura, and the wider coastal Karnataka region. We arrange private taxis and group travel vehicles for local errands, airport transfers, family visits, pilgrimage circuits, and outstation journeys.',
-      'Our focus is straightforward: clear communication from your first enquiry, clean and comfortable travel arrangements, and punctual pickup coordination so you can focus on your destination with peace of mind.',
-    ],
-    commitments: [
-      {
-        title: 'Direct WhatsApp Coordination',
-        description:
-          'Share your pickup, destination, and timing directly with us for straightforward trip confirmation without complicated booking portals.',
-      },
-      {
-        title: 'Local Route Familiarity',
-        description:
-          'Well-acquainted with coastal Karnataka highways, temple towns, beaches, railway stations, and Mangalore airport routes.',
-      },
-      {
-        title: 'Flexible Trip Planning',
-        description:
-          'Whether you need a short local drop, a full-day sightseeing plan, or a multi-day family tour, trips are arranged around your schedule.',
-      },
-    ],
-  },
-
-  navLinks: [
-    { label: 'Services', href: '#services' },
-    { label: 'Vehicles', href: '#vehicles' },
-    { label: 'Destinations', href: '#destinations' },
-    { label: 'About', href: '#about' },
-    { label: 'Contact', href: '#contact' },
-  ],
+  ] as GoogleReviewItem[],
 } as const;
 
-export interface BookingFormData {
-  customerName: string;
+export interface TripEnquiryData {
+  name: string;
   mobileNumber: string;
   pickupLocation: string;
-  dropLocation: string;
+  destination: string;
   travelDate: string;
-  pickupTime: string;
   passengers: string;
-  vehiclePreference: string;
-  additionalRequirements: string;
-}
-
-export interface ContactEnquiryData {
-  name: string;
-  phone: string;
-  email: string;
-  message: string;
+  travelRequirements: string;
 }
 
 export function buildWhatsAppUrl(message: string): string {
-  const cleanNumber = BUSINESS_CONFIG.contact.whatsappNumber.replace(/\D/g, '');
-  return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
+  const digits = BUSINESS_CONFIG.contact.whatsappNumber.replace(/\D/g, '');
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
 
-export function formatQuickWhatsAppMessage(): string {
+export function formatQuickEnquiryMessage(topic?: string): string {
+  if (topic) {
+    return [
+      `Hello ${BUSINESS_CONFIG.name},`,
+      '',
+      `I would like to enquire about ${topic}. Please share availability and travel details.`,
+    ].join('\n');
+  }
+
   return [
     `Hello ${BUSINESS_CONFIG.name},`,
     '',
-    'I would like to enquire about booking a taxi. Please share availability and details.',
+    `I would like to enquire about travel and vehicle availability with ${BUSINESS_CONFIG.name}. Please share details.`,
   ].join('\n');
 }
 
-export function formatBookingWhatsAppMessage(data: BookingFormData): string {
+export function formatTripEnquiryMessage(data: TripEnquiryData): string {
   const formattedDate = data.travelDate
     ? new Date(`${data.travelDate}T00:00:00`).toLocaleDateString('en-IN', {
         day: '2-digit',
@@ -334,38 +394,21 @@ export function formatBookingWhatsAppMessage(data: BookingFormData): string {
     : data.travelDate;
 
   const lines = [
-    `*Taxi Booking Enquiry – ${BUSINESS_CONFIG.name}*`,
-    '',
-    `Customer Name: ${data.customerName.trim()}`,
-    `Mobile Number: ${data.mobileNumber.trim()}`,
-    `Pickup Location: ${data.pickupLocation.trim()}`,
-    `Drop Location: ${data.dropLocation.trim()}`,
-    `Travel Date: ${formattedDate}`,
-    `Pickup Time: ${data.pickupTime}`,
-    `Number of Passengers: ${data.passengers}`,
-    `Vehicle Preference: ${data.vehiclePreference}`,
-  ];
-
-  if (data.additionalRequirements.trim()) {
-    lines.push(`Additional Requirements: ${data.additionalRequirements.trim()}`);
-  }
-
-  lines.push('', 'Please confirm availability and trip details. Thank you.');
-  return lines.join('\n');
-}
-
-export function formatContactWhatsAppMessage(data: ContactEnquiryData): string {
-  const lines = [
-    `*General Enquiry – ${BUSINESS_CONFIG.name}*`,
+    `*Trip Enquiry – ${BUSINESS_CONFIG.name}*`,
+    `Tagline: ${BUSINESS_CONFIG.tagline}`,
     '',
     `Name: ${data.name.trim()}`,
-    `Phone: ${data.phone.trim()}`,
+    `Mobile Number: ${data.mobileNumber.trim()}`,
+    `Pickup Location: ${data.pickupLocation.trim()}`,
+    `Destination: ${data.destination.trim()}`,
+    `Travel Date: ${formattedDate}`,
+    `Number of Passengers: ${data.passengers}`,
   ];
 
-  if (data.email.trim()) {
-    lines.push(`Email: ${data.email.trim()}`);
+  if (data.travelRequirements.trim()) {
+    lines.push(`Travel Requirements: ${data.travelRequirements.trim()}`);
   }
 
-  lines.push(`Message: ${data.message.trim()}`);
+  lines.push('', 'Please let us know availability and next steps. Thank you.');
   return lines.join('\n');
 }

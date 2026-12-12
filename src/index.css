@@ -1,21 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  --color-navy-950: #071528;
-  --color-navy-900: #0B1F3A;
-  --color-navy-800: #122E54;
-  --color-navy-700: #1D4070;
-  --color-gold-500: #F5B301;
-  --color-gold-600: #DDA000;
-  --color-gold-100: #FEF7DC;
+  --font-script: "Caveat", cursive;
+  --color-navy-deep: #101B2D;
+  --color-gold-accent: #E5BC69;
+  --color-ivory-light: #F7F2E8;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    scroll-padding-top: 5rem;
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
   }
 
   h1,
@@ -26,9 +24,33 @@
   }
 }
 
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-strip {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-strip:hover {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .animate-marquee-strip {
+    animation: none;
   }
 
   *,

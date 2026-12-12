@@ -5,72 +5,85 @@
 
 import { useState } from 'react';
 import { AboutSection } from './components/AboutSection';
-import { BookingSection } from './components/BookingSection';
-import { ContactSection } from './components/ContactSection';
-import { DestinationsSection } from './components/DestinationsSection';
+import { EditorialMarqueeStrip } from './components/EditorialMarqueeStrip';
+import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { Footer } from './components/Footer';
+import { GallerySection } from './components/GallerySection';
 import { Header } from './components/Header';
-import { Hero } from './components/Hero';
+import { HeroEnquiryBand } from './components/HeroEnquiryBand';
+import { HeroSection } from './components/HeroSection';
+import { InstagramSection } from './components/InstagramSection';
+import { ReviewsSection } from './components/ReviewsSection';
+import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { ServicesSection } from './components/ServicesSection';
+import { TripEnquirySection } from './components/TripEnquirySection';
 import { VehiclesSection } from './components/VehiclesSection';
-import type {
-  DestinationItem,
-  ServiceItem,
-  VehicleCategory,
-} from './config/businessConfig';
+import { WhyChooseSection } from './components/WhyChooseSection';
+import type { ServiceOffering, VehicleOption } from './config/businessConfig';
 
 export default function App() {
-  const [prefillDropLocation, setPrefillDropLocation] = useState('');
-  const [prefillVehicle, setPrefillVehicle] = useState('Sedan');
   const [prefillRequirement, setPrefillRequirement] = useState('');
 
-  const scrollToBooking = () => {
-    const bookingEl = document.getElementById('booking');
-    if (bookingEl) {
-      bookingEl.scrollIntoView({ behavior: 'smooth' });
+  const scrollToEnquiry = () => {
+    const el = document.getElementById('contact');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
-  const handleSelectService = (service: ServiceItem) => {
-    setPrefillRequirement(service.bookingNote);
-    if (service.id === 'group-travel') {
-      setPrefillVehicle('Tempo Traveller');
-    } else if (service.id === 'airport-transfers') {
-      setPrefillDropLocation('Mangalore International Airport');
-    }
-    scrollToBooking();
+  const handleSelectService = (service: ServiceOffering) => {
+    setPrefillRequirement(`Enquiring about ${service.title}`);
+    scrollToEnquiry();
   };
 
-  const handleSelectVehicle = (vehicle: VehicleCategory) => {
-    setPrefillVehicle(vehicle.name);
-    scrollToBooking();
-  };
-
-  const handleSelectDestination = (destination: DestinationItem) => {
-    setPrefillDropLocation(`${destination.name}, Karnataka`);
-    scrollToBooking();
+  const handleSelectVehicle = (vehicle: VehicleOption) => {
+    setPrefillRequirement(`Vehicle preference: ${vehicle.name}`);
+    scrollToEnquiry();
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-slate-900">
+    <div className="min-h-screen flex flex-col bg-white text-[#101B2D] overflow-x-clip">
+      <ScrollProgressBar />
       <Header />
+
       <main className="flex-1">
-        <Hero />
-        <ServicesSection onSelectService={handleSelectService} />
-        <VehiclesSection
-          selectedVehicle={prefillVehicle}
-          onSelectVehicle={handleSelectVehicle}
-        />
-        <DestinationsSection onSelectDestination={handleSelectDestination} />
-        <BookingSection
-          prefillDropLocation={prefillDropLocation}
-          prefillVehicle={prefillVehicle}
-          prefillRequirement={prefillRequirement}
-        />
+        {/* Section 1: Hero */}
+        <HeroSection />
+
+        {/* Warm Gold Hero Overlap & Quick Trip Enquiry Band */}
+        <HeroEnquiryBand />
+
+        {/* Section 2: Moving Travel Text */}
+        <EditorialMarqueeStrip />
+
+        {/* Section 3: About Sampa Tours and Travels */}
         <AboutSection />
-        <ContactSection />
+
+        {/* Section 4: Our Services */}
+        <ServicesSection onSelectService={handleSelectService} />
+
+        {/* Section 5: Our Vehicles */}
+        <VehiclesSection onSelectVehicle={handleSelectVehicle} />
+
+        {/* Section 6: Why Choose Sampa Tours and Travels? */}
+        <WhyChooseSection />
+
+        {/* Section 7: Customer Google Reviews */}
+        <ReviewsSection />
+
+        {/* Section 8: Vehicle Gallery */}
+        <GallerySection />
+
+        {/* Section 9: Instagram */}
+        <InstagramSection />
+
+        {/* Section 10: Final Contact & Enquiry Section */}
+        <TripEnquirySection prefillRequirement={prefillRequirement} />
       </main>
+
+      {/* Section 11: Footer */}
       <Footer />
+      <FloatingWhatsApp />
     </div>
   );
 }
