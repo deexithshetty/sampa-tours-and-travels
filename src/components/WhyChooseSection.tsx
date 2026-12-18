@@ -28,6 +28,8 @@ export function WhyChooseSection() {
         <img
           src={UPLOADED_URBANIA_PHOTOS.frontSide}
           alt=""
+          width={900}
+          height={1200}
           loading="lazy"
           decoding="async"
           referrerPolicy="no-referrer"

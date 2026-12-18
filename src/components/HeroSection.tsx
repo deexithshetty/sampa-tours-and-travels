@@ -6,7 +6,6 @@ import {
   useScroll,
   useTransform,
 } from 'motion/react';
-import heroUrbaniaScenic from '../assets/images/urbania_western_ghats_1797082228342.jpg';
 import { BUSINESS_CONFIG } from '../config/businessConfig';
 
 const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
@@ -54,10 +53,13 @@ export function HeroSection() {
           className="relative w-full h-full will-change-transform"
         >
           <img
-            src={heroUrbaniaScenic}
-            alt="White Force Urbania Tempo Traveller driving on a scenic Western Ghats mountain highway"
+            src={BUSINESS_CONFIG.hero.vehicleImageSrc}
+            alt={BUSINESS_CONFIG.hero.vehicleImageAlt}
+            width={1376}
+            height={768}
             loading="eager"
-            decoding="sync"
+            decoding="async"
+            fetchPriority="high"
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover object-[64%_center]"
           />
@@ -234,10 +236,13 @@ export function HeroSection() {
         >
           <div className="relative aspect-[16/9] w-full bg-[#21172F]">
             <img
-              src={heroUrbaniaScenic}
-              alt="White Force Urbania Tempo Traveller driving on a scenic Western Ghats mountain highway"
+              src={BUSINESS_CONFIG.hero.vehicleImageSrc}
+              alt={BUSINESS_CONFIG.hero.vehicleImageAlt}
+              width={1376}
+              height={768}
               loading="eager"
-              decoding="sync"
+              decoding="async"
+              fetchPriority="high"
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover object-center"
             />

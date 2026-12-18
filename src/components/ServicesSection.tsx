@@ -98,9 +98,14 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                         <h3 className="font-display text-xl sm:text-2xl font-bold text-[#21172F] group-hover:text-[#49345F] transition-colors">
                           {service.title}
                         </h3>
-                        <p className="mt-0.5 text-sm text-[#49345F]/85 leading-relaxed">
+                        <p className="mt-0.5 text-sm text-[#49345F]/90 leading-relaxed">
                           {service.description}
                         </p>
+                        {service.popularRoutes && (
+                          <p className="mt-1 text-xs font-medium text-[#21172F]/75 leading-relaxed">
+                            {service.popularRoutes}
+                          </p>
+                        )}
                       </div>
                     </div>
 

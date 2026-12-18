@@ -65,6 +65,8 @@ export function AboutSection() {
                 <img
                   src={BUSINESS_CONFIG.about.imageSrc}
                   alt={BUSINESS_CONFIG.about.imageAlt}
+                  width={900}
+                  height={1200}
                   loading="lazy"
                   decoding="async"
                   referrerPolicy="no-referrer"

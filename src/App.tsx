@@ -4,6 +4,7 @@
  */
 
 import { useState } from 'react';
+import { MotionConfig } from 'motion/react';
 import { AboutSection } from './components/AboutSection';
 import { EditorialMarqueeStrip } from './components/EditorialMarqueeStrip';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
@@ -42,7 +43,8 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFFCFF] text-[#21172F] overflow-x-clip">
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen flex flex-col bg-[#FFFCFF] text-[#21172F] overflow-x-clip">
       <ScrollProgressBar />
       <Header />
 
@@ -85,5 +87,6 @@ export default function App() {
       <Footer />
       <FloatingWhatsApp />
     </div>
+    </MotionConfig>
   );
 }

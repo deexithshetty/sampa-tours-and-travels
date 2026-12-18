@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Check } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import {
   BUSINESS_CONFIG,
@@ -56,7 +56,23 @@ export function VehiclesSection({ onSelectVehicle }: VehiclesSectionProps) {
                   {primaryVehicle.subtitle}
                 </p>
 
-                <div className="mt-7">
+                {/* Genuine Cabin Interior Highlights */}
+                <ul className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2.5 pt-5 border-t border-[#B9A1D1]/20">
+                  {BUSINESS_CONFIG.urbaniaHighlights.map((highlight) => (
+                    <li
+                      key={highlight}
+                      className="flex items-start gap-2.5 text-sm text-[#F1EAF7]/90 leading-snug"
+                    >
+                      <Check
+                        className="w-4 h-4 text-[#D6B878] shrink-0 mt-0.5"
+                        aria-hidden="true"
+                      />
+                      <span>{highlight}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-7 flex flex-wrap items-center gap-4">
                   <button
                     type="button"
                     onClick={() => onSelectVehicle(primaryVehicle)}
@@ -68,6 +84,13 @@ export function VehiclesSection({ onSelectVehicle }: VehiclesSectionProps) {
                       aria-hidden="true"
                     />
                   </button>
+
+                  <a
+                    href="#gallery"
+                    className="text-sm font-semibold text-[#D6B878] hover:text-[#FFFCFF] underline underline-offset-4 transition-colors"
+                  >
+                    See Cabin Photos
+                  </a>
                 </div>
               </div>
 
@@ -79,6 +102,8 @@ export function VehiclesSection({ onSelectVehicle }: VehiclesSectionProps) {
                       <img
                         src={primaryVehicle.image}
                         alt={primaryVehicle.imageAlt || primaryVehicle.name}
+                        width={900}
+                        height={1200}
                         loading="lazy"
                         decoding="async"
                         referrerPolicy="no-referrer"
@@ -128,6 +153,9 @@ export function VehiclesSection({ onSelectVehicle }: VehiclesSectionProps) {
                   </h4>
                   <p className="mt-2 text-sm text-[#F1EAF7]/85 leading-relaxed">
                     {vehicle.subtitle}
+                  </p>
+                  <p className="mt-3 text-xs font-medium text-[#B9A1D1]">
+                    {vehicle.suitability}
                   </p>
                 </div>
 

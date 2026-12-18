@@ -97,7 +97,7 @@ export function HeroEnquiryBand() {
               Plan a Comfortable Journey Together
             </h2>
             <p className="mt-4 text-base sm:text-lg text-[#49345F]/90 leading-relaxed max-w-xl">
-              Planning a family vacation, temple pilgrimage, corporate outing, or group tour? Tell us where you are travelling and our team will suggest the ideal vehicle—from our white Force Urbania to Tempo Travellers, Buses, and family cars.
+              Looking for Urbania rental in Kundapura or Tempo Traveller rental in Udupi? Whether you need family tour packages from Kundapura, pilgrimage tours from Udupi, or an outstation taxi service, share your plans and our team will match the ideal vehicle for your group.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-4">

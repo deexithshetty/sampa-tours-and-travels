@@ -62,9 +62,9 @@ export function Footer() {
 
           {/* Anchor Navigation */}
           <div className="lg:col-span-3">
-            <h3 className="font-display text-sm font-semibold text-[#FFFCFF] mb-4">
+            <h2 className="font-display text-sm font-semibold text-[#FFFCFF] mb-4">
               Quick Links
-            </h3>
+            </h2>
             <ul className="space-y-2.5 text-sm">
               {BUSINESS_CONFIG.navLinks.map((link) => (
                 <li key={link.sectionId}>
@@ -81,9 +81,9 @@ export function Footer() {
 
           {/* Contact & Location */}
           <div className="lg:col-span-4 space-y-4">
-            <h3 className="font-display text-sm font-semibold text-[#FFFCFF]">
+            <h2 className="font-display text-sm font-semibold text-[#FFFCFF]">
               Contact &amp; Location
-            </h3>
+            </h2>
             <ul className="space-y-3 text-sm">
               <li className="flex items-start gap-2.5">
                 <MapPin

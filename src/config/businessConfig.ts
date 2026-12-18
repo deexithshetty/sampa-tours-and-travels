@@ -9,6 +9,11 @@ export interface UrbaniaPhoto {
   id: string;
   image: string;
   imageAlt: string;
+  caption: string;
+  category: 'exterior' | 'interior';
+  orientation?: 'portrait' | 'landscape';
+  width: number;
+  height: number;
 }
 
 export interface ServiceOffering {
@@ -16,6 +21,7 @@ export interface ServiceOffering {
   number: string;
   title: string;
   description: string;
+  popularRoutes?: string;
   tripTypeValue: string;
 }
 
@@ -24,6 +30,7 @@ export interface VehicleOption {
   name: string;
   isHighlighted?: boolean;
   subtitle: string;
+  suitability: string;
   image?: string;
   imageAlt?: string;
   tripTypeValue: string;
@@ -46,25 +53,29 @@ export interface GoogleReviewItem {
 const env = import.meta.env;
 
 const rawPhone =
-  (env.VITE_BUSINESS_PHONE as string | undefined) || '+91 9591308770';
+  (env.VITE_BUSINESS_PHONE as string | undefined) || '+91 6364674535';
 const rawWhatsappDigits =
-  ((env.VITE_WHATSAPP_NUMBER as string | undefined) || '916364674535').replace(
+  ((env.VITE_WHATSAPP_NUMBER as string | undefined) || '919591308770').replace(
     /\D/g,
     ''
   );
 const whatsappDisplay =
-  (env.VITE_WHATSAPP_DISPLAY as string | undefined) || '+91 6364674535';
+  (env.VITE_WHATSAPP_DISPLAY as string | undefined) || '+91 9591308770';
 
-/** Actual uploaded Sampa Force Urbania photographs */
+/** Actual uploaded Sampa Force Urbania photographs (optimised WebP) */
 export const UPLOADED_URBANIA_PHOTOS = {
-  frontSide:
-    '/assets/aistudio/WhatsApp_Image_2026-12-05_at_7.45.38_PM_c4f6906a.jpeg',
-  rearSide:
-    '/assets/aistudio/WhatsApp_Image_2026-12-05_at_7.46.37_PM_e288a16f.jpeg',
-  frontTemple:
-    '/assets/aistudio/WhatsApp_Image_2026-12-05_at_7.46.46_PM_7bff9a0f.jpeg',
-  frontStreet:
-    '/assets/aistudio/WhatsApp_Image_2026-12-05_at_7.46.48_PM_468944b8.jpeg',
+  frontSide: '/images/urbania/force-urbania-kundapura-street-front.webp',
+  rearSide: '/images/urbania/force-urbania-sampa-travels-rear-side.webp',
+  frontTemple: '/images/urbania/force-urbania-temple-pilgrimage-udupi.webp',
+  frontStreet: '/images/urbania/force-urbania-group-tour-kundapura.webp',
+  cabinSeats: '/images/urbania/force-urbania-cream-leatherette-seats.webp',
+  cabinAisle: '/images/urbania/force-urbania-spacious-cabin-aisle.webp',
+  frontThreeQuarterLeft:
+    '/images/urbania/force-urbania-front-three-quarter-left.webp',
+  sideProfileBranding:
+    '/images/urbania/force-urbania-sampa-travels-side-profile.webp',
+  frontThreeQuarterRight:
+    '/images/urbania/force-urbania-front-three-quarter-right.webp',
 } as const;
 
 export const BUSINESS_CONFIG = {
@@ -78,13 +89,13 @@ export const BUSINESS_CONFIG = {
   hero: {
     headline: 'Every Journey Begins Together.',
     subheading:
-      'From family holidays and group tours to pilgrimage journeys and customised travel packages, travel comfortably with Sampa Tours and Travels.',
+      'Trusted travel agency in Kundapura and Udupi for family holidays, group tours, pilgrimage journeys, and customised travel packages with our white Force Urbania and Tempo Travellers.',
     primaryCta: 'Explore Our Services',
     secondaryCta: 'Plan Your Trip',
-    vehicleImageSrc: UPLOADED_URBANIA_PHOTOS.frontSide,
+    vehicleImageSrc: '/images/urbania/sampa-white-force-urbania-western-ghats.webp',
     vehicleCutoutSrc: '/assets/urbania-hero-cutout.png',
     vehicleImageAlt:
-      'White Sampa Force Urbania Tempo Traveller front-side view',
+      'White Force Urbania Tempo Traveller by Sampa Tours and Travels driving through scenic Western Ghats mountains',
   },
 
   marqueeItems: [
@@ -99,14 +110,14 @@ export const BUSINESS_CONFIG = {
   about: {
     heading: 'More Than Just a Journey.',
     description:
-      'At Sampa Tours and Travels, we bring people together through comfortable journeys and memorable travel experiences. From family outings and group tours to pilgrimage journeys and customised travel plans, we help make every trip special.',
+      'Based in Koteshwara, Kundapura, Sampa Tours and Travels is a dedicated travel agency in Kundapura bringing families and groups together across Udupi, Karnataka, and outstation routes. From group travel services in Kundapura and pilgrimage tours from Udupi to family holidays, we help make every journey comfortable.',
     imageSrc: UPLOADED_URBANIA_PHOTOS.frontStreet,
     imageAlt:
-      'White Sampa Force Urbania Tempo Traveller parked ahead of group travel',
+      'White Force Urbania Tempo Traveller from Sampa Tours and Travels parked in Koteshwara, Kundapura for group travel',
   },
 
   contact: {
-    phoneDisplay: '+91 9591308770',
+    phoneDisplay: '+91 6364674535',
     phoneHref: `tel:+${rawPhone.replace(/\D/g, '')}`,
     whatsappNumber: rawWhatsappDigits,
     whatsappDisplay,
@@ -143,25 +154,105 @@ export const BUSINESS_CONFIG = {
   ] as NavItem[],
 
   /**
-   * Unique white Force Urbania exterior photographs for the Gallery (no duplicate crops)
+   * Genuine white Force Urbania exterior & cabin interior photographs for the Gallery
    */
   urbaniaPhotos: [
     {
+      id: 'urbania-cabin-seats',
+      image: UPLOADED_URBANIA_PHOTOS.cabinSeats,
+      imageAlt:
+        'Cream perforated leatherette seats with embroidered SAMPA headrests and 3-point seatbelts inside the Force Urbania cabin',
+      caption: 'Cream Leatherette Seating & SAMPA Headrests',
+      category: 'interior',
+      orientation: 'portrait',
+      width: 900,
+      height: 1600,
+    },
+    {
+      id: 'urbania-side-profile',
+      image: UPLOADED_URBANIA_PHOTOS.sideProfileBranding,
+      imageAlt:
+        'Full side profile of the white Force Urbania displaying SAMPA TRAVELS lettering and wide passenger windows',
+      caption: 'Full Side Profile with SAMPA TRAVELS Branding',
+      category: 'exterior',
+      orientation: 'landscape',
+      width: 1600,
+      height: 900,
+    },
+    {
+      id: 'urbania-cabin-aisle',
+      image: UPLOADED_URBANIA_PHOTOS.cabinAisle,
+      imageAlt:
+        'Wide interior walkway of the Sampa Force Urbania showing dual overhead AC ducts, curtains, and passenger seating',
+      caption: 'Spacious Cabin Aisle, Dual AC & Curtains',
+      category: 'interior',
+      orientation: 'portrait',
+      width: 900,
+      height: 1600,
+    },
+    {
+      id: 'urbania-front-three-quarter-left',
+      image: UPLOADED_URBANIA_PHOTOS.frontThreeQuarterLeft,
+      imageAlt:
+        'Front-three-quarter exterior view of the white Force Urbania with SAMPA windshield banner',
+      caption: 'Front-Three-Quarter Stance with SAMPA Banner',
+      category: 'exterior',
+      orientation: 'portrait',
+      width: 900,
+      height: 1600,
+    },
+    {
+      id: 'urbania-front-three-quarter-right',
+      image: UPLOADED_URBANIA_PHOTOS.frontThreeQuarterRight,
+      imageAlt:
+        'Right-side front three-quarter view of the white Force Urbania parked ahead of outstation travel',
+      caption: 'Right-Side Exterior View Ready for Outstation Trips',
+      category: 'exterior',
+      orientation: 'portrait',
+      width: 900,
+      height: 1600,
+    },
+    {
       id: 'urbania-view-1',
       image: UPLOADED_URBANIA_PHOTOS.frontSide,
-      imageAlt: 'White Sampa Force Urbania Tempo Traveller parked on street',
+      imageAlt:
+        'White Force Urbania Tempo Traveller ready for group pickup in Kundapura',
+      caption: 'Prepared for Group Pickup in Kundapura',
+      category: 'exterior',
+      orientation: 'portrait',
+      width: 900,
+      height: 1200,
     },
     {
       id: 'urbania-view-2',
       image: UPLOADED_URBANIA_PHOTOS.frontTemple,
-      imageAlt: 'White Sampa Force Urbania Tempo Traveller outside temple',
+      imageAlt:
+        'White Sampa Force Urbania parked outside a temple during a Karnataka pilgrimage trip',
+      caption: 'Temple & Pilgrimage Tour Arrival',
+      category: 'exterior',
+      orientation: 'portrait',
+      width: 900,
+      height: 1200,
     },
     {
       id: 'urbania-view-3',
       image: UPLOADED_URBANIA_PHOTOS.rearSide,
-      imageAlt: 'White Sampa Force Urbania Tempo Traveller with Sampa Travels branding',
+      imageAlt:
+        'Rear and side angle of the white Force Urbania featuring Sampa Travels branding',
+      caption: 'Rear & Side Profile on Coastal Route',
+      category: 'exterior',
+      orientation: 'portrait',
+      width: 900,
+      height: 1200,
     },
   ] as UrbaniaPhoto[],
+
+  urbaniaHighlights: [
+    'Cream perforated leatherette seats with SAMPA headrests',
+    'Individual 3-point seatbelts & foldable armrests',
+    'Dual overhead AC ducts & ambient cabin lighting',
+    'Wide central aisle with full privacy curtains',
+  ] as const,
 
   /**
    * 01-09 Travel services
@@ -171,63 +262,88 @@ export const BUSINESS_CONFIG = {
       id: 'group-tours',
       number: '01',
       title: 'Group Tours',
-      description: 'Comfortable travel arrangements for groups.',
+      description:
+        'Comfortable group travel services in Kundapura and across Udupi district.',
+      popularRoutes:
+        'Popular circuits: Chikmagalur · Coorg · Goa · Wayanad · Mysuru',
       tripTypeValue: 'Group Tours',
     },
     {
       id: 'family-trips',
       number: '02',
       title: 'Family Trips',
-      description: 'Travel arrangements for family holidays and outings.',
+      description:
+        'Tailored family tour packages from Kundapura for holidays and weekend outings.',
+      popularRoutes:
+        'Popular destinations: Gokarna · Murudeshwar · Jog Falls · Ooty',
       tripTypeValue: 'Family Trips',
     },
     {
       id: 'pilgrimage-tours',
       number: '03',
       title: 'Pilgrimage Tours',
-      description: 'Trips to temples and religious destinations.',
+      description:
+        'Organised pilgrimage tours from Udupi and Kundapura to temples and sacred destinations.',
+      popularRoutes:
+        'Popular circuits: Kollur Mookambika · Udupi · Dharmasthala · Kukke Subramanya · Sringeri',
       tripTypeValue: 'Pilgrimage Tours',
     },
     {
       id: 'corporate-travel',
       number: '04',
       title: 'Corporate Travel',
-      description: 'Transport arrangements for company trips and group outings.',
+      description:
+        'Reliable transport arrangements for company trips, conferences, and group outings.',
+      popularRoutes:
+        'Team offsites, conferences & intercity executive transfers',
       tripTypeValue: 'Corporate Travel',
     },
     {
       id: 'weekend-getaways',
       number: '05',
       title: 'Weekend Getaways',
-      description: 'Travel for short holidays and weekend trips.',
+      description: 'Comfortable travel for short holidays and coastal weekend trips.',
+      popularRoutes:
+        'Popular escapes: Agumbe · Sakleshpur · Madikeri · South Goa',
       tripTypeValue: 'Weekend Getaways',
     },
     {
       id: 'customised-packages',
       number: '06',
       title: 'Customised Tour Packages',
-      description: 'Travel plans based on customer requirements.',
+      description:
+        'Customised tour itineraries planned around your group size and travel schedule.',
+      popularRoutes:
+        'Multi-day coastal Karnataka, Malnad & South India itineraries',
       tripTypeValue: 'Customised Tour Packages',
     },
     {
       id: 'local-outstation',
       number: '07',
       title: 'Local and Outstation Travel',
-      description: 'Travel for nearby destinations and longer journeys.',
+      description:
+        'Dependable local and outstation taxi service in Kundapura for nearby and longer journeys.',
+      popularRoutes:
+        'Kundapura & Udupi local trips to Bengaluru, Mysuru, Kerala & Maharashtra',
       tripTypeValue: 'Local and Outstation Travel',
     },
     {
       id: 'airport-transfers',
       number: '08',
       title: 'Airport Transfers',
-      description: 'Pickup and drop travel arrangements.',
+      description: 'Punctual airport pickup and drop travel arrangements.',
+      popularRoutes:
+        'Mangalore (IXE) · Goa (GOI / GOX) · Bengaluru (BLR) transfers',
       tripTypeValue: 'Airport Transfers',
     },
     {
       id: 'wedding-event-transport',
       number: '09',
       title: 'Wedding and Event Transport',
-      description: 'Vehicle arrangements for events and group transportation.',
+      description:
+        'Tourist vehicle rental in Udupi and Kundapura for weddings, functions, and group transportation.',
+      popularRoutes:
+        'Guest shuttles, Baraat convoys & family function transport across Udupi & Dakshina Kannada',
       tripTypeValue: 'Wedding and Event Transport',
     },
   ] as ServiceOffering[],
@@ -241,40 +357,51 @@ export const BUSINESS_CONFIG = {
       name: 'White Force Urbania Tempo Traveller',
       isHighlighted: true,
       subtitle:
-        'Our primary highlight for group travel, family trips, pilgrimage journeys, and long-distance comfort.',
+        'Preferred choice for Urbania rental in Kundapura and Udupi for group travel, family trips, pilgrimage journeys, and long-distance comfort.',
+      suitability: 'Group Tours · Family Trips · Pilgrimage Journeys',
       image: UPLOADED_URBANIA_PHOTOS.rearSide,
       imageAlt:
-        'White Sampa Force Urbania Tempo Traveller rear and side branding view',
+        'White Force Urbania Tempo Traveller by Sampa Tours and Travels in Kundapura',
       tripTypeValue: 'Force Urbania',
     },
     {
       id: 'tempo-traveller',
       name: 'Tempo Traveller',
-      subtitle: 'Arranged for group travel, family tours, and outstation journeys.',
+      subtitle:
+        'Tempo Traveller rental in Udupi and Kundapura for group travel, family tours, and outstation journeys.',
+      suitability: 'Group Outings · Outstation Tours',
       tripTypeValue: 'Tempo Traveller',
     },
     {
       id: 'bus',
       name: 'Bus',
-      subtitle: 'Coordinated for larger group travel, weddings, and institutional outings.',
+      subtitle:
+        'Coordinated tourist vehicle rental in Udupi for larger groups, weddings, and institutional outings.',
+      suitability: 'Large Groups · Weddings · Colleges',
       tripTypeValue: 'Bus',
     },
     {
       id: 'toyota-innova',
       name: 'Toyota Innova',
-      subtitle: 'Available for family trips, corporate travel, and outstation journeys.',
+      subtitle:
+        'Available for family trips, corporate travel, and outstation taxi service in Kundapura.',
+      suitability: 'Family Holidays · Outstation Comfort',
       tripTypeValue: 'Toyota Innova',
     },
     {
       id: 'toyota-innova-crysta',
       name: 'Toyota Innova Crysta',
-      subtitle: 'Arranged for family travel, executive trips, and airport transfers.',
+      subtitle:
+        'Arranged for comfortable family travel, executive trips, and airport transfers across Udupi district.',
+      suitability: 'Executive Travel · Airport Transfers',
       tripTypeValue: 'Toyota Innova Crysta',
     },
     {
       id: 'swift-dzire',
       name: 'Swift Dzire',
-      subtitle: 'Suitable for local travel, airport transfers, and smaller trips.',
+      subtitle:
+        'Suitable for local travel, airport transfers, and smaller outstation trips from Kundapura.',
+      suitability: 'Local Trips · Solo & Couple Transfers',
       tripTypeValue: 'Swift Dzire',
     },
   ] as VehicleOption[],
